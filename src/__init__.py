@@ -1,0 +1,68 @@
+"""Core package for defect detection under extreme background imbalance."""
+
+from src.dataset import (
+    MVTEC_CATEGORIES,
+    ConveyorBatchSampler,
+    MVTecDetectionDataset,
+    build_conveyor_dataloaders,
+    create_balanced_subset,
+    create_imbalanced_subset,
+    detection_collate_fn,
+    mask_to_bboxes,
+    parse_mvtec_ad,
+    resolve_mvtec_root,
+    split_mvtec_records,
+)
+from src.engine import (
+    calibrate_confidence_threshold,
+    compute_detection_metrics,
+    evaluate,
+    predict_dataset,
+    save_checkpoint,
+    train_one_epoch,
+)
+from src.model import DefectDetector, build_detector
+from src.visualizer import (
+    PALETTE,
+    configure_matplotlib_style,
+    plot_class_imbalance,
+    plot_confidence_distributions,
+    plot_confusion_matrix,
+    plot_detection_grid,
+    plot_eda_samples,
+    plot_error_analysis,
+    plot_threshold_calibration,
+    plot_training_curves,
+)
+
+__all__ = [
+    "MVTEC_CATEGORIES",
+    "ConveyorBatchSampler",
+    "MVTecDetectionDataset",
+    "build_conveyor_dataloaders",
+    "create_balanced_subset",
+    "create_imbalanced_subset",
+    "detection_collate_fn",
+    "mask_to_bboxes",
+    "parse_mvtec_ad",
+    "resolve_mvtec_root",
+    "split_mvtec_records",
+    "DefectDetector",
+    "build_detector",
+    "train_one_epoch",
+    "evaluate",
+    "calibrate_confidence_threshold",
+    "compute_detection_metrics",
+    "predict_dataset",
+    "save_checkpoint",
+    "PALETTE",
+    "configure_matplotlib_style",
+    "plot_eda_samples",
+    "plot_class_imbalance",
+    "plot_training_curves",
+    "plot_confusion_matrix",
+    "plot_threshold_calibration",
+    "plot_confidence_distributions",
+    "plot_detection_grid",
+    "plot_error_analysis",
+]

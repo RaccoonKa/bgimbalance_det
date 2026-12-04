@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VSCode
+.vscode/
+
+# Data and Results
+data/mvtec_ad/
+!data/mvtec_ad/.gitkeep
+results/
+mvtec_anomaly_detection.zip
+
+# Logs
+*.log
+
+# documents
+project.docx
+request.docx
