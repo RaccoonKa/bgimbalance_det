@@ -31,6 +31,7 @@ from src.visualizer import (
     plot_detection_grid,
     plot_eda_samples,
     plot_error_analysis,
+    plot_models_metrics_comparison,
     plot_threshold_calibration,
     plot_training_curves,
 )
@@ -65,4 +66,5 @@ __all__ = [
     "plot_confidence_distributions",
     "plot_detection_grid",
     "plot_error_analysis",
+    "plot_models_metrics_comparison",
 ]

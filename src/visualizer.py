@@ -758,3 +758,119 @@ def plot_error_analysis(
         cols=cols,
         empty_message="Ошибок FP и FN на тестовом наборе не обнаружено!",
     )
+
+
+def plot_models_metrics_comparison(
+    comparison_df: pd.DataFrame,
+    save_dir: str | Path = DEFAULT_FIGURES_DIR,
+    filename: str = "comparison_3models_metrics.png",
+) -> Tuple[Figure, Path]:
+    """Plot grouped quality metrics and empty-frame FPR comparison across models.
+
+    Args:
+        comparison_df: DataFrame with column `'model'` and metric columns
+            `'mAP@0.5'`, `'box_f1'`, `'frame_f1'`, `'frame_precision'`,
+            `'frame_recall'`, `'roc_auc'`, `'empty_frame_fpr'`, and optional
+            `'fps'` and `'params_m'`.
+        save_dir: Directory where the figure is saved.
+        filename: Output image filename.
+
+    Returns:
+        Tuple of `(figure, saved_path)`.
+    """
+    metric_specs = [
+        ("mAP@0.5", "mAP@0.5"),
+        ("box_f1", "Box F1"),
+        ("frame_f1", "Frame F1"),
+        ("frame_precision", "Precision"),
+        ("frame_recall", "Recall"),
+        ("roc_auc", "ROC-AUC"),
+    ]
+    available_specs = [(col, lbl) for col, lbl in metric_specs if col in comparison_df.columns]
+
+    fig, axes = plt.subplots(
+        1, 2, figsize=(15.0, 5.4), gridspec_kw={"width_ratios": [1.85, 1.0]}
+    )
+    ax_qual, ax_fpr = axes
+    _style_frameless_axes(ax_qual, show_grid=True)
+    _style_frameless_axes(ax_fpr, show_grid=True)
+
+    bar_colors = [PALETTE["gold"], PALETTE["white"], PALETTE["muted"], PALETTE["gold_soft"]]
+    models = comparison_df["model"].tolist()
+    n_models = len(models)
+    x = np.arange(len(available_specs))
+    width = 0.72 / max(1, n_models)
+
+    for idx, model_name in enumerate(models):
+        row = comparison_df.iloc[idx]
+        values = [float(row[col]) for col, _ in available_specs]
+        offset = (idx - (n_models - 1) / 2.0) * width
+        color = bar_colors[idx % len(bar_colors)]
+        bars = ax_qual.bar(
+            x + offset,
+            values,
+            width=width * 0.9,
+            color=color,
+            alpha=0.92,
+            label=model_name,
+        )
+        for bar, val in zip(bars, values):
+            ax_qual.text(
+                bar.get_x() + bar.get_width() / 2.0,
+                val + 0.018,
+                f"{val:.2f}",
+                ha="center",
+                va="bottom",
+                color=color,
+                fontsize=8,
+            )
+
+    ax_qual.set_xticks(x)
+    ax_qual.set_xticklabels([lbl for _, lbl in available_specs], color=PALETTE["white"], fontsize=10)
+    ax_qual.set_ylim(0.0, 1.12)
+    ax_qual.set_ylabel("Значение метрики")
+    ax_qual.set_title("Сравнение метрик качества на тесте (95/5)", color=PALETTE["white"])
+    ax_qual.legend(loc="upper left", ncol=min(3, n_models))
+
+    y_pos = np.arange(n_models)
+    fpr_pct = (comparison_df["empty_frame_fpr"].astype(float) * 100.0).to_numpy()
+    fpr_colors = [bar_colors[i % len(bar_colors)] for i in range(n_models)]
+    hbars = ax_fpr.barh(y_pos, fpr_pct, color=fpr_colors, alpha=0.92, height=0.52)
+
+    max_fpr_val = max(float(np.max(fpr_pct)) if len(fpr_pct) else 1.0, 1.0)
+    ax_fpr.set_xlim(0.0, max(5.8, max_fpr_val * 1.45))
+    ax_fpr.axvline(
+        5.0,
+        color=PALETTE["gold"],
+        linestyle="--",
+        linewidth=1.5,
+        label="Лимит FPR (5.0%)",
+    )
+    for idx, (bar, val) in enumerate(zip(hbars, fpr_pct)):
+        row = comparison_df.iloc[idx]
+        extra_parts: List[str] = [f"{val:.2f}%"]
+        if "fps" in comparison_df.columns and pd.notna(row["fps"]):
+            extra_parts.append(f"{float(row['fps']):.1f} FPS")
+        if "params_m" in comparison_df.columns and pd.notna(row["params_m"]):
+            extra_parts.append(f"{float(row['params_m']):.1f}M")
+        ax_fpr.text(
+            val + 0.12,
+            bar.get_y() + bar.get_height() / 2.0,
+            " · ".join(extra_parts),
+            ha="left",
+            va="center",
+            color=PALETTE["white"],
+            fontsize=9,
+        )
+
+    ax_fpr.set_yticks(y_pos)
+    ax_fpr.set_yticklabels(models, color=PALETTE["white"], fontsize=9)
+    ax_fpr.invert_yaxis()
+    ax_fpr.set_xlabel("Empty-Frame FPR (%) — меньше лучше")
+    ax_fpr.set_title("Ложные тревоги на пустом фоне и скорость", color=PALETTE["white"])
+    ax_fpr.legend(loc="lower right")
+
+    fig.tight_layout(w_pad=3.2)
+    saved = _save_figure(fig, save_dir, filename)
+    return fig, saved
+
