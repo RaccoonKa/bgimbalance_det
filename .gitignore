@@ -16,7 +16,9 @@ venv/
 # Data and Results
 data/mvtec_ad/
 !data/mvtec_ad/.gitkeep
-results/
+results/models/
+*.pt
+*.pth
 mvtec_anomaly_detection.zip
 
 # Logs

@@ -1,0 +1,21 @@
+{
+  "score_thresh": 0.25,
+  "mAP@0.5": 0.49735451923063423,
+  "box_precision": 0.6904761904761905,
+  "box_recall": 0.4915254237288136,
+  "box_f1": 0.5742574257425742,
+  "box_tp": 29,
+  "box_fp": 13,
+  "box_fn": 30,
+  "tp": 35,
+  "fp": 0,
+  "tn": 818,
+  "fn": 8,
+  "empty_frame_fpr": 0.0,
+  "frame_precision": 1.0,
+  "frame_recall": 0.813953488372093,
+  "frame_f1": 0.8974358974358974,
+  "frame_accuracy": 0.9907084785133565,
+  "balanced_accuracy": 0.9069767441860466,
+  "roc_auc": 0.98198953772673
+}
