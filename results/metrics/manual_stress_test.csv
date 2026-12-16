@@ -1,0 +1,25 @@
+model,threshold,category,scenario,expected_anomaly,pred_anomaly,num_boxes,max_score,verdict
+RetinaNet 95/5,0.15,bottle,Синт. пятно,1,0,0,0.0,FN
+RetinaNet 95/5,0.15,metal_nut,Синт. царапина,1,1,3,0.9822,TP
+RetinaNet 95/5,0.15,tile,Синт. трещина,1,1,2,0.7371,TP
+RetinaNet 95/5,0.15,wood,Синт. скол/ожог,1,1,1,0.991,TP
+RetinaNet 95/5,0.15,hazelnut,Помеха: яркость +25%,0,0,0,0.0185,TN
+RetinaNet 95/5,0.15,leather,Помеха: шум σ=0.045,0,0,0,0.0,TN
+RetinaNet 95/5,0.15,pill,Помеха: световой блик,0,0,0,0.0171,TN
+RetinaNet 95/5,0.15,capsule,Помеха: расфокус,0,0,0,0.0,TN
+RetinaNet 50/50,0.3,bottle,Синт. пятно,1,0,0,0.0139,FN
+RetinaNet 50/50,0.3,metal_nut,Синт. царапина,1,1,2,0.9717,TP
+RetinaNet 50/50,0.3,tile,Синт. трещина,1,1,2,0.9468,TP
+RetinaNet 50/50,0.3,wood,Синт. скол/ожог,1,1,1,0.9978,TP
+RetinaNet 50/50,0.3,hazelnut,Помеха: яркость +25%,0,0,0,0.0311,TN
+RetinaNet 50/50,0.3,leather,Помеха: шум σ=0.045,0,0,0,0.0318,TN
+RetinaNet 50/50,0.3,pill,Помеха: световой блик,0,0,0,0.012,TN
+RetinaNet 50/50,0.3,capsule,Помеха: расфокус,0,0,0,0.0769,TN
+MobileNet V3 95/5,0.25,bottle,Синт. пятно,1,0,0,0.0,FN
+MobileNet V3 95/5,0.25,metal_nut,Синт. царапина,1,1,1,0.2579,TP
+MobileNet V3 95/5,0.25,tile,Синт. трещина,1,1,1,0.9678,TP
+MobileNet V3 95/5,0.25,wood,Синт. скол/ожог,1,1,1,0.7015,TP
+MobileNet V3 95/5,0.25,hazelnut,Помеха: яркость +25%,0,0,0,0.0,TN
+MobileNet V3 95/5,0.25,leather,Помеха: шум σ=0.045,0,0,0,0.0,TN
+MobileNet V3 95/5,0.25,pill,Помеха: световой блик,0,0,0,0.0,TN
+MobileNet V3 95/5,0.25,capsule,Помеха: расфокус,0,0,0,0.0,TN
